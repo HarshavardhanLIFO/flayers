@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flayer/components/bottom_nav_bar.dart';
 import 'package:flayer/components/custom_dialog_box.dart';
 import 'package:flayer/components/custom_dropdown_box.dart';
 import 'package:flayer/components/primary_button.dart';
@@ -42,7 +43,12 @@ class Player {
 }
 
 class AccountScreen extends StatefulWidget {
-  const AccountScreen({super.key});
+  final bool showBottomNav;
+
+  const AccountScreen({
+    super.key,
+    this.showBottomNav = true,
+  });
 
   @override
   State<AccountScreen> createState() => _AccountScreenState();
@@ -613,6 +619,9 @@ class _AccountScreenState extends State<AccountScreen> {
     }
 
     return Scaffold(
+      bottomNavigationBar: widget.showBottomNav
+          ? const CustomBottomNavBar(selectedIndex: 1)
+          : null,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -734,25 +743,22 @@ class _AccountScreenState extends State<AccountScreen> {
               const SizedBox(height: 12),
 
               // Players list
-              StreamBuilder<List<Player>>(
-                stream: getPlayersStream(),
-                builder: (context, snapshot) {
-                  if (snapshot.hasError) {
-                    return Center(
-                      child: Text('Error: ${snapshot.error}'),
-                    );
-                  }
-                  
-                  if (!snapshot.hasData) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  
-                  final players = snapshot.data!;
-                  
-                  if (players.isEmpty) {
-                    return const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(20),
+               StreamBuilder<List<Player>>(
+                 stream: getPlayersStream(),
+                 initialData: _playersList,
+                 builder: (context, snapshot) {
+                   if (snapshot.hasError) {
+                     return Center(
+                       child: Text('Error: ${snapshot.error}'),
+                     );
+                   }
+
+                   final players = snapshot.data ?? _playersList;
+                   
+                   if (players.isEmpty) {
+                     return const Center(
+                       child: Padding(
+                         padding: EdgeInsets.all(20),
                         child: Text(
                           'No players added yet.\nTap "Add Player" to get started!',
                           textAlign: TextAlign.center,

@@ -26,7 +26,7 @@ class _PlayersSelectionState extends State<PlayersSelection> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       buildPlayerSelectionContent(),
-      const AccountScreen(),
+      const AccountScreen(showBottomNav: false),
     ];
 
     return Scaffold(

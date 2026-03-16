@@ -1012,87 +1012,89 @@ class _ScorePageState extends State<ScorePage> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Special Buttons (4 and 6)
+                  // Special Buttons (4 and 6) with background images
                   Row(
                     children: [
+                      // 4 Runs Button with background image
                       Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(right: 8),
+                          height: 70,
                           child: ElevatedButton(
                             onPressed: () => addRun(4),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue[600],
+                              backgroundColor: Colors.transparent,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              minimumSize: const Size(0, 60),
+                              padding: EdgeInsets.zero,
                               elevation: 0,
+                            ).copyWith(
+                              overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.1)),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Icon(
-                                    Icons.sports_cricket,
-                                    size: 20,
-                                  ),
+                            child: Container(
+                              width: double.infinity,
+                              height: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                image: const DecorationImage(
+                                  image: AssetImage('assets/images/four_bg.png'),
+                                  fit: BoxFit.cover,
                                 ),
-                                const SizedBox(width: 8),
-                                const Text(
+                              ),
+                              child: const Center(
+                                child: Text(
                                   "4",
                                   style: TextStyle(
-                                    fontSize: 24,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
                       ),
+                      // 6 Runs Button with background image
                       Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(left: 8),
+                          height: 70,
                           child: ElevatedButton(
                             onPressed: () => addRun(6),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.amber[600],
+                              backgroundColor: Colors.transparent,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              minimumSize: const Size(0, 60),
+                              padding: EdgeInsets.zero,
                               elevation: 0,
+                            ).copyWith(
+                              overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.1)),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Icon(
-                                    Icons.sports_cricket,
-                                    size: 20,
-                                  ),
+                            child: Container(
+                              width: double.infinity,
+                              height: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                image: const DecorationImage(
+                                  image: AssetImage('assets/images/six_bg.png'),
+                                  fit: BoxFit.cover,
                                 ),
-                                const SizedBox(width: 8),
-                                const Text(
+                              ),
+                              child: const Center(
+                                child: Text(
                                   "6",
                                   style: TextStyle(
-                                    fontSize: 24,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
@@ -1101,12 +1103,14 @@ class _ScorePageState extends State<ScorePage> {
                   ),
                   const SizedBox(height: 12),
 
-                  // Extras and Wicket
+                  // Extras and Wicket with background images
                   Row(
                     children: [
+                      // Extras Button with background image
                       Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(right: 8),
+                          height: 60,
                           child: ElevatedButton(
                             onPressed: () {
                               // Show extras dialog
@@ -1158,130 +1162,79 @@ class _ScorePageState extends State<ScorePage> {
                                 },
                               );
                             },
-
-                            // onPressed: () {
-                            //   // Show extras dialog
-                            //   showDialog(
-                            //     context: context,
-                            //     builder: (BuildContext context) {
-                            //       return AlertDialog(
-                            //         title: const Text('Select Extra'),
-                            //         content: Column(
-                            //           mainAxisSize: MainAxisSize.min,
-                            //           children: [
-                            //             ListTile(
-                            //               title: const Text('Wide (Wd)'),
-                            //               onTap: () {
-                            //                 addExtra('Wd');
-                            //                 Navigator.pop(context);
-                            //               },
-                            //             ),
-                            //             ListTile(
-                            //               title: const Text('No Ball (Nb)'),
-                            //               onTap: () {
-                            //                 addExtra('Nb');
-                            //                 Navigator.pop(context);
-                            //               },
-                            //             ),
-                            //             ListTile(
-                            //               title: const Text('Bye (B)'),
-                            //               onTap: () {
-                            //                 addExtra('B');
-                            //                 Navigator.pop(context);
-                            //               },
-                            //             ),
-                            //             ListTile(
-                            //               title: const Text('Leg Bye (Lb)'),
-                            //               onTap: () {
-                            //                 addExtra('Lb');
-                            //                 Navigator.pop(context);
-                            //               },
-                            //             ),
-                            //           ],
-                            //         ),
-                            //         actions: [
-                            //           TextButton(
-                            //             onPressed: () => Navigator.pop(context),
-                            //             child: const Text('Cancel'),
-                            //           ),
-                            //         ],
-                            //       );
-                            //     },
-                            //   );
-                            // },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.orange[600],
+                              backgroundColor: Colors.transparent,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              minimumSize: const Size(0, 50),
+                              padding: EdgeInsets.zero,
                               elevation: 0,
+                            ).copyWith(
+                              overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.1)),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: const Icon(
-                                    Icons.sports_baseball,
-                                    size: 16,
-                                  ),
+                            child: Container(
+                              width: double.infinity,
+                              height: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                image: const DecorationImage(
+                                  image: AssetImage('assets/images/extras_bg.png'),
+                                  fit: BoxFit.cover,
                                 ),
-                                const SizedBox(width: 8),
-                                const Text(
+                              ),
+                              child: const Center(
+                                child: Text(
                                   "Extras",
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
                       ),
+                      // Wicket Button with background image
                       Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(left: 8),
+                          height: 60,
                           child: ElevatedButton(
                             onPressed: addWicket,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.red[600],
+                              backgroundColor: Colors.transparent,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              minimumSize: const Size(0, 50),
+                              padding: EdgeInsets.zero,
                               elevation: 0,
+                            ).copyWith(
+                              overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.1)),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: const Icon(
-                                    Icons.sports_cricket,
-                                    size: 16,
-                                  ),
+                            child: Container(
+                              width: double.infinity,
+                              height: double.infinity,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                image: const DecorationImage(
+                                  image: AssetImage('assets/images/wicket_bg.png'),
+                                  fit: BoxFit.cover,
                                 ),
-                                const SizedBox(width: 8),
-                                const Text(
+                              ),
+                              child: const Center(
+                                child: Text(
                                   "Wicket",
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ),

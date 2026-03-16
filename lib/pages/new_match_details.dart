@@ -38,7 +38,7 @@ class _NewMatchPageState extends State<NewMatchPage> {
       appBar: const CustomBackActionsAppBar(),
       body: currentIndex == 0
           ? buildNewMatchDetailsPage()
-          : const AccountScreen(),
+          : const AccountScreen(showBottomNav: false),
       bottomNavigationBar: CustomBottomNavBar(
         selectedIndex: currentIndex,
         onItemTapped: (index) {

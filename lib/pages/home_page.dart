@@ -18,7 +18,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    pages.addAll([const HomeContent(), const AccountScreen()]);
+    pages.addAll([const HomeContent(), const AccountScreen(showBottomNav: false)]);
   }
 
   @override

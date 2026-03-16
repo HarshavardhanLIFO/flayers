@@ -33,7 +33,7 @@ class _TeamSetupScreenState extends State<TeamSetupScreen> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       buildTeamSetupContent(),
-      const AccountScreen(),
+      const AccountScreen(showBottomNav: false),
     ];
 
     return Scaffold(
